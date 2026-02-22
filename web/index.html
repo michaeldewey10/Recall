@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall Combat Log Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>Recall Combat Log Viewer</h1>
+      <p>Load a Recall web report (<code>.web.json</code>) or raw session JSON and inspect combat timelines, breakdowns, and 2D replay.</p>
+      <div class="controls">
+        <label class="file-btn">
+          <input id="fileInput" type="file" accept=".json,.web.json">
+          <span>Choose Log File</span>
+        </label>
+        <span id="status">Waiting for file...</span>
+      </div>
+      <div id="dropZone" class="drop-zone">Drop JSON file here</div>
+    </header>
+
+    <section class="cards">
+      <article class="card">
+        <h3>Ticks</h3>
+        <p id="cardTicks">-</p>
+      </article>
+      <article class="card">
+        <h3>Duration</h3>
+        <p id="cardDuration">-</p>
+      </article>
+      <article class="card">
+        <h3>Damage Dealt</h3>
+        <p id="cardDealt">-</p>
+      </article>
+      <article class="card">
+        <h3>Damage Taken</h3>
+        <p id="cardTaken">-</p>
+      </article>
+      <article class="card">
+        <h3>Avg DPS Dealt</h3>
+        <p id="cardDpsDealt">-</p>
+      </article>
+      <article class="card">
+        <h3>Avg DPS Taken</h3>
+        <p id="cardDpsTaken">-</p>
+      </article>
+      <article class="card">
+        <h3>Max Hit Dealt</h3>
+        <p id="cardMaxDealt">-</p>
+      </article>
+      <article class="card">
+        <h3>Max Hit Taken</h3>
+        <p id="cardMaxTaken">-</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Timelines</h2>
+      <div class="chart-grid">
+        <canvas id="damageChart" height="220"></canvas>
+        <canvas id="resourceChart" height="220"></canvas>
+      </div>
+    </section>
+
+    <section class="split">
+      <article class="panel">
+        <h2>2D Replay</h2>
+        <div class="playback">
+          <button id="playPauseButton" type="button">Play</button>
+          <label class="slider-wrap">
+            <span>Tick</span>
+            <input id="tickSlider" type="range" min="0" max="0" value="0">
+          </label>
+          <span id="tickLabel">0 / 0</span>
+        </div>
+        <canvas id="replayCanvas" height="420"></canvas>
+        <pre id="tickMeta" class="meta-box">No tick selected.</pre>
+      </article>
+
+      <article class="panel">
+        <h2>Tick Combat Events</h2>
+        <div id="tickCombatEvents" class="list"></div>
+      </article>
+    </section>
+
+    <section class="split">
+      <article class="panel">
+        <h2>Total Damage By Target</h2>
+        <table id="targetTable">
+          <thead>
+            <tr><th>Target</th><th>Hits</th><th>Total</th><th>Avg</th><th>Max</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </article>
+      <article class="panel">
+        <h2>Damage By Type</h2>
+        <table id="typeTable">
+          <thead>
+            <tr><th>Type</th><th>Dealt</th><th>Taken</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Recent Combat Events</h2>
+      <div id="recentCombatEvents" class="list"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

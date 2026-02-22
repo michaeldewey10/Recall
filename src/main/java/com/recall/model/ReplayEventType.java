@@ -1,0 +1,14 @@
+package com.recall.model;
+
+public enum ReplayEventType
+{
+    ANIMATION_CHANGED,
+    HITSPLAT_APPLIED,
+    ACTOR_DEATH,
+    VARBIT_CHANGED,
+    INVENTORY_CHANGED,
+    STAT_CHANGED,
+    GRAPHICS_CREATED,
+    PROJECTILE_MOVED,
+    COMBAT_INTERACTION
+}

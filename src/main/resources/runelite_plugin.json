@@ -1,0 +1,9 @@
+{
+  "plugins": ["com.recall.RecallPlugin"],
+  "internalName": "recall",
+  "displayName": "Recall",
+  "version": "0.1.0",
+  "author": "micha",
+  "description": "Replay plugin foundation for RuneLite.",
+  "tags": ["replay", "recording", "recall"]
+}
